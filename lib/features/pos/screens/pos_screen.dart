@@ -16,8 +16,6 @@ class _PosScreenState extends State<PosScreen> {
   @override
   void initState() {
     super.initState();
-    // کاتێک شاشەکە دەکرێتەوە، دەرمانەکان بار دەکەین
-    // بەکارهێنانی addPostFrameCallback بۆ ئەوەی دڵنیابین شاشەکە دروست بووە
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Provider.of<PosProvider>(context, listen: false).loadProducts();
     });
@@ -25,22 +23,17 @@ class _PosScreenState extends State<PosScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // بەکارهێنانی Provider بۆ گوێگرتن لە گۆڕانکارییەکان
     final provider = Provider.of<PosProvider>(context);
 
     return Scaffold(
-      backgroundColor: Colors.transparent, // باکگراوند لە MainLayout وەردەگرێت
+      backgroundColor: Colors.transparent,
       body: Row(
         children: [
-          // ===============================================
-          // بەشی چەپ: وەسڵ و سەبەتە (Cart Panel)
-          // ===============================================
           Container(
-            width: 400, // پانی دیاریکراو بۆ وەسڵ
+            width: 400,
             margin: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: const Color(0xFF16181D)
-                  .withAlpha(230), // Glass effect background
+              color: const Color(0xFF16181D).withAlpha(230),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: Colors.white.withAlpha(13)),
               boxShadow: [
@@ -53,7 +46,6 @@ class _PosScreenState extends State<PosScreen> {
             ),
             child: Column(
               children: [
-                // 1. سەرناوی وەسڵ
                 Container(
                   padding: const EdgeInsets.all(20),
                   decoration: const BoxDecoration(
@@ -82,8 +74,6 @@ class _PosScreenState extends State<PosScreen> {
                     ],
                   ),
                 ),
-
-                // 2. لیستی سەبەتە (Items List)
                 Expanded(
                   child: provider.cart.isEmpty
                       ? Center(
@@ -110,23 +100,19 @@ class _PosScreenState extends State<PosScreen> {
                           },
                         ),
                 ),
-
-                // 3. بەشی خوارەوە (کۆ و پارەدان)
                 Container(
                   padding: const EdgeInsets.all(20),
                   decoration: const BoxDecoration(
-                    color: Color(0xFF121418), // تۆزێک تاریکتر
+                    color: Color(0xFF121418),
                     borderRadius:
                         BorderRadius.vertical(bottom: Radius.circular(20)),
                     border: Border(top: BorderSide(color: Colors.white10)),
                   ),
                   child: Column(
                     children: [
-                      // زانیاری پارە
                       _buildSummaryRow("کۆی گشتی",
                           "${provider.totalAmount.toStringAsFixed(0)} IQD"),
                       const SizedBox(height: 8),
-                      // خانەی داشکاندن
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -176,10 +162,7 @@ class _PosScreenState extends State<PosScreen> {
                           ),
                         ],
                       ),
-
                       const SizedBox(height: 20),
-
-                      // دوگمەی تەواوکردن
                       SizedBox(
                         width: double.infinity,
                         height: 55,
@@ -211,10 +194,13 @@ class _PosScreenState extends State<PosScreen> {
                                   children: [
                                     Icon(Icons.print),
                                     SizedBox(width: 10),
-                                    Text("وەەرگرتنی پارە و چاپکردن",
-                                        style: TextStyle(
-                                            fontSize: 18,
-                                            fontWeight: FontWeight.bold)),
+                                    Expanded(
+                                      child: Text("وەرگرتنی پارە و چاپکردن",
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.bold)),
+                                    ),
                                   ],
                                 ),
                         ),
@@ -225,16 +211,11 @@ class _PosScreenState extends State<PosScreen> {
               ],
             ),
           ),
-
-          // ===============================================
-          // بەشی ڕاست: گرید (تۆڕی) دەرمانەکان
-          // ===============================================
           Expanded(
             child: Padding(
               padding: const EdgeInsets.all(12.0),
               child: Column(
                 children: [
-                  // 1. گەڕان و فیلتەر
                   Row(
                     children: [
                       Expanded(
@@ -254,26 +235,25 @@ class _PosScreenState extends State<PosScreen> {
                         ),
                       ),
                       const SizedBox(width: 12),
-                      Container(
-                        height: 50,
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        decoration: BoxDecoration(
-                            color: const Color(0xFF1A1D24),
-                            borderRadius: BorderRadius.circular(12)),
-                        child: const Row(
-                          children: [
-                            Icon(Icons.filter_list, color: Colors.grey),
-                            SizedBox(width: 8),
-                            Text("گشتی", style: TextStyle(color: Colors.white)),
-                          ],
-                        ),
-                      )
+                      Flexible(
+                        child: Container(
+                          height: 50,
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          decoration: BoxDecoration(
+                              color: const Color(0xFF1A1D24),
+                              borderRadius: BorderRadius.circular(12)),
+                          child: const Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.filter_list, color: Colors.grey),
+                              SizedBox(width: 8),
+                              Text("گشتی", style: TextStyle(color: Colors.white)),
+                            ],
+                          ),
+                        ),\n                      )
                     ],
                   ),
-
                   const SizedBox(height: 16),
-
-                  // 2. تۆڕی دەرمانەکان (Grid)
                   Expanded(
                     child: provider.isLoading
                         ? const Center(child: CircularProgressIndicator())
@@ -282,8 +262,8 @@ class _PosScreenState extends State<PosScreen> {
                             : GridView.builder(
                                 gridDelegate:
                                     const SliverGridDelegateWithMaxCrossAxisExtent(
-                                  maxCrossAxisExtent: 200, // پانی کارتەکان
-                                  childAspectRatio: 0.85, // ڕێژەی بەرزی
+                                  maxCrossAxisExtent: 200,
+                                  childAspectRatio: 0.85,
                                   crossAxisSpacing: 12,
                                   mainAxisSpacing: 12,
                                 ),
@@ -293,10 +273,6 @@ class _PosScreenState extends State<PosScreen> {
                                   return ProductGridItem(
                                     product: product,
                                     onTap: () {
-                                      // زیادکردن بۆ سەبەتە
-                                      // لێرە دەتوانین دیالۆگ بکەینەوە بۆ هەڵبژاردنی (پاکەت/شریت)
-                                      // بەڵام بۆ خێرایی ئێستا ڕاستەوخۆ پاکەت زیاد دەکەین
-                                      // ئەگەر ویستت دەتوانین بیگۆڕین
                                       provider.addToCart(product,
                                           unitType: 'Packet');
                                     },
