@@ -179,9 +179,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     title: const Text("دروستکردنی کۆپی یەدەگ (Backup)",
                         style: TextStyle(color: Colors.white)),
                     subtitle: const Text("هەموو داتاکان دەپارێزێت"),
-                    trailing: ElevatedButton(
+                    trailing: IconButton(
                       onPressed: _backupDatabase,
-                      child: const Text("Backup Now"),
+                      icon: const Icon(Icons.backup),
                     ),
                   ),
                 ),
