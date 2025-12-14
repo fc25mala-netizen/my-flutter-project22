@@ -259,12 +259,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                           : Icons.person,
                                       color: Colors.white),
                                 ),
-                                title: Text(user.fullName,
-                                    style:
-                                        const TextStyle(color: Colors.white)),
-                                subtitle: Text(
-                                    "@${user.username} (${user.role})",
-                                    style: const TextStyle(color: Colors.grey)),
+                                title: Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(user.fullName,
+                                          style: const TextStyle(color: Colors.white)),
+                                      Text(
+                                          "@${user.username} (${user.role})",
+                                          style: const TextStyle(color: Colors.grey)),
+                                    ],
+                                  ),
+                                ),
                                 trailing: user.username == 'admin'
                                     ? null
                                     : IconButton(

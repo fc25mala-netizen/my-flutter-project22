@@ -250,7 +250,8 @@ class _PosScreenState extends State<PosScreen> {
                               Text("گشتی", style: TextStyle(color: Colors.white)),
                             ],
                           ),
-                        ),\n                      )
+                        ),
+                      )
                     ],
                   ),
                   const SizedBox(height: 16),
